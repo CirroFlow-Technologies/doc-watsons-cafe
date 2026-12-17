@@ -35,10 +35,6 @@
   });
   const row = $(`[data-day="${day}"]`); if (row) row.classList.add("today");
 
-  /* ---- the light switch on the wall ---- */
-  const sw = $(".wall-switch");
-  if (sw) sw.addEventListener("click", () => sw.setAttribute("aria-checked", !$(".wall").classList.toggle("off")));
-
   /* ---- mood jar: every drink and price is from the café's own menu ---- */
   const MOODS = {
     sleepy:  ["Energizing", "$9.65", "Cold brew, banana, almond milk, peanut butter powder, reishi and honey. Coffee that drinks like breakfast.", "#B98A5E", "#F2C230"],

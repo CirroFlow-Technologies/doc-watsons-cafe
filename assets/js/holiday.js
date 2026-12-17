@@ -1,5 +1,5 @@
 /* Holiday trim: string lights under the awning, a little snow, and an elf
-   who runs past when someone switches the café lights off.
+   who wanders past the café wall every so often.
    Self-contained. Switches itself off when December 31, 2026 ends in Amherst.
    To remove it early, delete this file's <script> tag from each page. */
 (() => {
@@ -19,14 +19,15 @@
 .page-head,.site-footer{isolation:isolate}
 .page-head{position:relative}
 .page-head>.hl-snow,.site-footer>.hl-snow{z-index:-1}
-.hl-elf{position:absolute;left:0;bottom:calc(var(--sc) + 1px);width:clamp(54px,5.4vw,78px);pointer-events:none;animation:hl-run linear .45s both}
-.hl-elf svg{display:block;width:100%;overflow:visible;animation:hl-bob .16s ease-in-out infinite alternate}
-.hl-elf .l1,.hl-elf .l2{transform-origin:31px 56px;animation:hl-leg .32s ease-in-out infinite alternate}
-.hl-elf .l2{animation-delay:-.32s}
-.hl-elf .tail{transform-origin:24px 18px;animation:hl-tail .32s ease-in-out infinite alternate}
-@keyframes hl-run{from{transform:translateX(-110px)}to{transform:translateX(calc(100vw + 30px))}}
-@keyframes hl-bob{to{transform:translateY(-4px) rotate(3deg)}}
-@keyframes hl-leg{from{transform:rotate(48deg)}to{transform:rotate(-50deg)}}
+.hl-elf{position:absolute;left:0;bottom:calc(var(--sc) + 1px);width:clamp(54px,5.4vw,78px);pointer-events:none;animation:hl-walk linear both}
+.hl-elf.back{animation-direction:reverse}.hl-elf.back svg{scale:-1 1}
+.hl-elf svg{display:block;width:100%;overflow:visible;animation:hl-bob .3s ease-in-out infinite alternate}
+.hl-elf .l1,.hl-elf .l2{transform-origin:31px 56px;animation:hl-leg .6s ease-in-out infinite alternate}
+.hl-elf .l2{animation-delay:-.6s}
+.hl-elf .tail{transform-origin:24px 18px;animation:hl-tail .6s ease-in-out infinite alternate}
+@keyframes hl-walk{from{transform:translateX(-110px)}to{transform:translateX(calc(100vw + 30px))}}
+@keyframes hl-bob{to{transform:translateY(-2px) rotate(1.5deg)}}
+@keyframes hl-leg{from{transform:rotate(26deg)}to{transform:rotate(-28deg)}}
 @keyframes hl-tail{from{transform:rotate(-8deg)}to{transform:rotate(12deg)}}
 @keyframes hl-tw{0%,35%{opacity:1}100%{opacity:.5}}
 @keyframes hl-fall{from{transform:translateY(-8%)}to{transform:translateY(104%)}}
@@ -75,9 +76,9 @@
     el.append(snow);
   });
 
-  /* ---- the elf, dashing off with a coffee ---- */
-  const wall = document.querySelector(".wall"), sw = document.querySelector(".wall-switch");
-  if (!wall || !sw) return;
+  /* ---- the elf, out for a stroll with his coffee ---- */
+  const wall = document.querySelector(".wall");
+  if (!wall) return;
   const LEG = '<path d="M31 56v14" stroke="#fff" stroke-width="6"/><path d="M31 58v12" stroke="#E5484D" stroke-width="6" stroke-dasharray="3 3"/><path d="M27 69h9c5 0 8-1 8-5 3 5 0 10-6 10H27z" fill="#1E6B2C"/>';
   const ELF = `<svg viewBox="0 0 70 78"><g class="l2">${LEG}</g>
 <path d="M25 40L14 49" stroke="#2A9A22" stroke-width="6" stroke-linecap="round"/><circle cx="13" cy="50" r="3.500" fill="#F3C9A2"/>
@@ -87,14 +88,18 @@
 <path d="M49 33h11l-1.500 14h-8z" fill="#fff"/><path d="M49.600 38h9.800l-.500 5h-8.800z" fill="#35B729"/><rect x="48" y="31" width="13" height="3" rx="1" fill="#12331B"/><circle cx="50" cy="43" r="3.500" fill="#F3C9A2"/>
 <circle cx="33" cy="26" r="11" fill="#F3C9A2"/><path d="M27 25L15 20l8 11z" fill="#F3C9A2"/><circle cx="38" cy="25" r="1.700" fill="#12331B"/><path d="M35 31q4 2.500 6.500-.500" stroke="#12331B" stroke-width="1.500" fill="none" stroke-linecap="round"/><circle cx="35" cy="29" r="2" fill="#E5484D" opacity=".4"/><circle cx="44" cy="27" r="2" fill="#EDB98D"/>
 <g class="tail"><path d="M22 19C20 8 10 6 4 11c6-11 32-12 39 8z" fill="#E5484D"/><circle cx="4" cy="12" r="3.500" fill="#FFD35C"/></g><rect x="20" y="16" width="25" height="5.500" rx="2.700" fill="#fff"/></svg>`;
-  sw.addEventListener("click", () => {
-    if (!wall.classList.contains("off") || wall.querySelector(".hl-elf")) return;
+  const between = (a, b) => a + Math.random() * (b - a);
+  const later = (a, b) => setTimeout(stroll, between(a, b) * 1000);
+  function stroll() {
+    /* wait until someone is actually looking at the wall */
+    if (document.hidden || wall.getBoundingClientRect().bottom < 80) return later(4, 9);
     const elf = document.createElement("div");
-    elf.className = "hl-elf";
+    elf.className = Math.random() < .5 ? "hl-elf" : "hl-elf back";
     elf.setAttribute("aria-hidden", "true");
-    elf.style.animationDuration = Math.min(5.5, Math.max(2.4, innerWidth / 300)).toFixed(2) + "s";
+    elf.style.animationDuration = ((innerWidth + 140) / between(80, 115)).toFixed(1) + "s";
     elf.innerHTML = ELF;
-    elf.addEventListener("animationend", e => { if (e.target === elf) elf.remove(); });
+    elf.addEventListener("animationend", e => { if (e.target === elf) { elf.remove(); later(15, 45); } });
     wall.append(elf);
-  });
+  }
+  later(4, 10);
 })();
