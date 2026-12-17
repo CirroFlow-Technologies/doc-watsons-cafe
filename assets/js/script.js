@@ -35,13 +35,9 @@
   });
   const row = $(`[data-day="${day}"]`); if (row) row.classList.add("today");
 
-  /* ---- neon switch ---- */
-  const neon = $(".neon-btn");
-  if (neon) neon.addEventListener("click", () => {
-    const off = $(".wall").classList.toggle("off");
-    neon.setAttribute("aria-label", off ? "Turn the neon sign on" : "Turn the neon sign off");
-    neon.title = off ? "Turn it back on" : "Flip the switch";
-  });
+  /* ---- the light switch on the wall ---- */
+  const sw = $(".wall-switch");
+  if (sw) sw.addEventListener("click", () => sw.setAttribute("aria-checked", !$(".wall").classList.toggle("off")));
 
   /* ---- mood jar: every drink and price is from the café's own menu ---- */
   const MOODS = {

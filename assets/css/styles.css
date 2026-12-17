@@ -101,8 +101,15 @@ a{color:var(--leaf);text-underline-offset:.2em;text-decoration-thickness:2px}
 .wall-off{filter:brightness(.34) saturate(.7)}
 .glow{position:absolute;left:46.9%;top:35.3%;width:46%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
   background:radial-gradient(circle closest-side,rgba(255,225,80,.04) 34%,rgba(255,222,70,.5) 50%,rgba(255,205,60,.16) 70%,transparent);opacity:.7}
-.neon-btn{position:absolute;left:46.9%;top:35.3%;width:25%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:0;background:none;cursor:pointer;padding:0}
-.neon-btn:focus-visible{outline:4px solid #fff;outline-offset:4px;border-radius:50%}
+.wall-switch{position:absolute;left:max(30.4%,calc(46.9% - 50vw + 38px));top:39%;width:clamp(64px,7.2vw,124px);translate:-50% -50%;padding:0;border:0;background:none;cursor:pointer}
+.wall-switch svg{display:block;width:100%;height:auto;overflow:visible}
+.wall-switch:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:10px}
+.chalk{font:400 34px "Caveat Brush",cursive;text-anchor:middle;fill:#fff;stroke:none}
+.chalk path{fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.wall-switch svg{filter:drop-shadow(0 1px 2px rgba(20,10,0,.75))}
+.lever{transition:transform .1s}
+.wall.off .lever{transform:translateY(14px)}
+.wall.off .chalk{opacity:.8}.wall.off .plate{filter:brightness(.82)}
 .wall.off .wall-on,.wall.off .glow{opacity:0;transition:opacity .12s}
 .hero-copy{position:relative;background:var(--bg);padding-block:clamp(22px,3.4vw,44px) clamp(56px,7vw,90px)}
 .hero-grid{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}

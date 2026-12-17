@@ -1,4 +1,5 @@
-/* Holiday trim: string lights under the awning and a little snow.
+/* Holiday trim: string lights under the awning, a little snow, and an elf
+   who runs past when someone switches the café lights off.
    Self-contained. Switches itself off when December 31, 2026 ends in Amherst.
    To remove it early, delete this file's <script> tag from each page. */
 (() => {
@@ -18,6 +19,15 @@
 .page-head,.site-footer{isolation:isolate}
 .page-head{position:relative}
 .page-head>.hl-snow,.site-footer>.hl-snow{z-index:-1}
+.hl-elf{position:absolute;left:0;bottom:calc(var(--sc) + 1px);width:clamp(54px,5.4vw,78px);pointer-events:none;animation:hl-run linear .45s both}
+.hl-elf svg{display:block;width:100%;overflow:visible;animation:hl-bob .16s ease-in-out infinite alternate}
+.hl-elf .l1,.hl-elf .l2{transform-origin:31px 56px;animation:hl-leg .32s ease-in-out infinite alternate}
+.hl-elf .l2{animation-delay:-.32s}
+.hl-elf .tail{transform-origin:24px 18px;animation:hl-tail .32s ease-in-out infinite alternate}
+@keyframes hl-run{from{transform:translateX(-110px)}to{transform:translateX(calc(100vw + 30px))}}
+@keyframes hl-bob{to{transform:translateY(-4px) rotate(3deg)}}
+@keyframes hl-leg{from{transform:rotate(48deg)}to{transform:rotate(-50deg)}}
+@keyframes hl-tail{from{transform:rotate(-8deg)}to{transform:rotate(12deg)}}
 @keyframes hl-tw{0%,35%{opacity:1}100%{opacity:.5}}
 @keyframes hl-fall{from{transform:translateY(-8%)}to{transform:translateY(104%)}}
 @keyframes hl-sway{from{transform:translateX(-10px) rotate(-20deg)}to{transform:translateX(14px) rotate(40deg)}}
@@ -63,5 +73,28 @@
       snow.insertAdjacentHTML("beforeend", `<i style="left:${((k + r()) / count * 98).toFixed(1)}%;opacity:${(.45 + r() * .4).toFixed(2)};animation-duration:${secs.toFixed(1)}s;animation-delay:${(-r() * secs).toFixed(1)}s">${big ? `<svg viewBox="0 0 20 20" width="${size.toFixed(0)}" height="${size.toFixed(0)}">${FLAKE}</svg>` : `<b style="width:${size.toFixed(1)}px;height:${size.toFixed(1)}px"></b>`}</i>`);
     }
     el.append(snow);
+  });
+
+  /* ---- the elf, dashing off with a coffee ---- */
+  const wall = document.querySelector(".wall"), sw = document.querySelector(".wall-switch");
+  if (!wall || !sw) return;
+  const LEG = '<path d="M31 56v14" stroke="#fff" stroke-width="6"/><path d="M31 58v12" stroke="#E5484D" stroke-width="6" stroke-dasharray="3 3"/><path d="M27 69h9c5 0 8-1 8-5 3 5 0 10-6 10H27z" fill="#1E6B2C"/>';
+  const ELF = `<svg viewBox="0 0 70 78"><g class="l2">${LEG}</g>
+<path d="M25 40L14 49" stroke="#2A9A22" stroke-width="6" stroke-linecap="round"/><circle cx="13" cy="50" r="3.500" fill="#F3C9A2"/>
+<g class="l1">${LEG}</g>
+<path d="M24 36h14l5 20-4-2-4 4-4-4-4 4-4-4-4 2z" fill="#35B729"/><path d="M21.500 48h20" stroke="#12331B" stroke-width="3"/><rect x="30" y="46" width="5" height="4" fill="#FFD35C"/>
+<path d="M36 40l14 3" stroke="#2A9A22" stroke-width="6" stroke-linecap="round"/>
+<path d="M49 33h11l-1.500 14h-8z" fill="#fff"/><path d="M49.600 38h9.800l-.500 5h-8.800z" fill="#35B729"/><rect x="48" y="31" width="13" height="3" rx="1" fill="#12331B"/><circle cx="50" cy="43" r="3.500" fill="#F3C9A2"/>
+<circle cx="33" cy="26" r="11" fill="#F3C9A2"/><path d="M27 25L15 20l8 11z" fill="#F3C9A2"/><circle cx="38" cy="25" r="1.700" fill="#12331B"/><path d="M35 31q4 2.500 6.500-.500" stroke="#12331B" stroke-width="1.500" fill="none" stroke-linecap="round"/><circle cx="35" cy="29" r="2" fill="#E5484D" opacity=".4"/><circle cx="44" cy="27" r="2" fill="#EDB98D"/>
+<g class="tail"><path d="M22 19C20 8 10 6 4 11c6-11 32-12 39 8z" fill="#E5484D"/><circle cx="4" cy="12" r="3.500" fill="#FFD35C"/></g><rect x="20" y="16" width="25" height="5.500" rx="2.700" fill="#fff"/></svg>`;
+  sw.addEventListener("click", () => {
+    if (!wall.classList.contains("off") || wall.querySelector(".hl-elf")) return;
+    const elf = document.createElement("div");
+    elf.className = "hl-elf";
+    elf.setAttribute("aria-hidden", "true");
+    elf.style.animationDuration = Math.min(5.5, Math.max(2.4, innerWidth / 300)).toFixed(2) + "s";
+    elf.innerHTML = ELF;
+    elf.addEventListener("animationend", e => { if (e.target === elf) elf.remove(); });
+    wall.append(elf);
   });
 })();
