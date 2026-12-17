@@ -1,0 +1,6 @@
+_source/
+_qa.html
+.claude/
+.vercel
+.env*
+.DS_Store
